@@ -1,0 +1,47 @@
+-- Buat Database (Jika belum ada)
+CREATE DATABASE IF NOT EXISTS stockbarang;
+USE stockbarang;
+
+-- 1. Tabel 'stock' (Menyimpan data barang utama)
+CREATE TABLE stock (
+    idbarang INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    namabarang VARCHAR(255) NOT NULL,
+    deskripsi VARCHAR(255) NOT NULL,
+    stock INT(11) NOT NULL
+);
+
+-- 2. Tabel 'masuk' (Mencatat riwayat barang masuk)
+CREATE TABLE masuk (
+    idmasuk INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    idbarang INT(11) NOT NULL,
+    keterangan VARCHAR(255) NOT NULL,
+    qty INT(11) NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. Tabel 'keluar' (Mencatat riwayat barang keluar)
+CREATE TABLE keluar (
+    idkeluar INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    idbarang INT(11) NOT NULL,
+    penerima VARCHAR(255) NOT NULL,
+    qty INT(11) NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Tabel 'buatakun' (Menyimpan data user/login)
+-- Catatan: Nama tabel disesuaikan dengan kodemu 'INSERT INTO buatakun'
+CREATE TABLE buatakun (
+    iduser INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    confirmpassword VARCHAR(255) NOT NULL
+);
+
+-- 5. Tabel 'password_reset' (Untuk fitur lupa password)
+CREATE TABLE password_reset (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    token VARCHAR(255) NOT NULL,
+    expires DATETIME NOT NULL
+);
